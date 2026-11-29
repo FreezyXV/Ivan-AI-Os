@@ -7,6 +7,7 @@ test('le catalogue réel est valide et couvre le monde entier, pas seulement la 
   const { sources } = loadCatalog();
   const summary = summarize(sources);
   assert.ok(summary.status.active >= 150, `${summary.status.active} sources actives`);
+  assert.match(sourceErrors(source({ timeout_ms: 500 })).join(), /timeout_ms/);
   assert.ok(Object.keys(summary.zone).length >= 20, 'au moins 20 zones');
   for (const zone of ['WORLD', 'EU', 'US', 'CN', 'IN', 'JP', 'UA', 'RO', 'MD', 'RU', 'BR', 'NG', 'LATAM', 'AFRICA', 'ASIA', 'MENA']) {
     assert.ok(summary.zone[zone] > 0, `zone ${zone} couverte`);

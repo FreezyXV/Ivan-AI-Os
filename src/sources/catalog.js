@@ -37,6 +37,10 @@ export function sourceErrors(source) {
   if (source.exclude !== undefined) {
     try { new RegExp(source.exclude); } catch { errors.push('exclude : expression régulière invalide'); }
   }
+  const between = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
+  if (source.timeout_ms !== undefined) need(between(source.timeout_ms, 1000, 120_000), 'timeout_ms entre 1000 et 120000');
+  if (source.pace_ms !== undefined) need(between(source.pace_ms, 0, 60_000), 'pace_ms entre 0 et 60000');
+  if (source.max_age_days !== undefined) need(between(source.max_age_days, 1, 3650), 'max_age_days entre 1 et 3650');
   if (source.limit !== undefined) need(Number.isInteger(source.limit) && source.limit > 0 && source.limit <= 200, 'limit entre 1 et 200');
   return errors;
 }

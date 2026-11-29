@@ -20,6 +20,17 @@ const DEFAULT_LIMIT = 50;
 const FEED_ACCEPT = 'application/rss+xml, application/atom+xml, text/xml, */*';
 const DEFAULT_PACE_MS = 1_000;
 
+/** Lien absolu http(s) ; un lien relatif est résolu par rapport à la source. Sinon null. */
+function webUrl(link, base) {
+  if (typeof link !== 'string' || !link.trim()) return null;
+  try {
+    const url = new URL(link.trim(), base);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Observation commune à toutes les sources : un article daté ou une valeur de série. */
 export function normalize(source, raw, fetchedAt) {
   const base = { source: source.id, zone: source.zone, layer: source.layer, lang: source.lang, fetched_at: fetchedAt };
@@ -33,8 +44,8 @@ export function normalize(source, raw, fetchedAt) {
       ...(source.unit ? { unit: source.unit } : {})
     };
   }
-  const url = typeof raw.url === 'string' ? raw.url.trim() : '';
-  if (!raw.title || !url.startsWith('https://')) return null;
+  const url = webUrl(raw.url, source.url);
+  if (!raw.title || !url) return null;
   return {
     id: sha256(`${source.id}|${url}`),
     kind: 'item', ...base,
@@ -48,11 +59,11 @@ export function normalize(source, raw, fetchedAt) {
 }
 
 /** Collecte une source ; une panne reste locale à cette source. */
-export async function collectSource(source, { fetchImpl = fetch, now = new Date() } = {}) {
+export async function collectSource(source, { fetchImpl = fetch, now = new Date(), wait = sleep } = {}) {
   const url = expandDates(source.url, now);
   try {
     const accept = source.adapter === 'feed' ? FEED_ACCEPT : '*/*';
-    const text = await fetchText(url, { fetchImpl, accept });
+    const text = await fetchText(url, { fetchImpl, accept, timeoutMs: source.timeout_ms, wait });
     const exclude = source.exclude ? new RegExp(source.exclude) : null;
     const raw = PARSERS[source.adapter](text, source).filter(entry => !exclude || !exclude.test(entry.title ?? ''));
     const fetchedAt = now.toISOString();
@@ -82,7 +93,7 @@ export async function collectAll(sources, { fetchImpl = fetch, now = new Date(),
     for (let queue = queues.shift(); queue; queue = queues.shift()) {
       for (const [index, source] of queue.entries()) {
         if (index > 0) await wait(Math.max(...queue.map(s => s.pace_ms ?? DEFAULT_PACE_MS)));
-        results.push(await collectSource(source, { fetchImpl, now }));
+        results.push(await collectSource(source, { fetchImpl, now, wait }));
       }
     }
   };

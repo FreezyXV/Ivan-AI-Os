@@ -27,8 +27,8 @@ APPRENDRE  revue du dimanche, paris comparés à la réalité, sources et module
 
 ## Sources
 
-`node src/cli.js sources` donne la répartition : 163 actives, 15 prévues (clé API ou adaptateur
-à écrire), 26 zones (monde, UE, France, Allemagne, Royaume-Uni, États-Unis, Chine, Inde, Japon,
+`node src/cli.js sources` donne la répartition : 156 actives, vérifiées en conditions réelles par la
+CI, et 22 prévues (clé API, adaptateur à écrire, ou site qui refuse les robots), 26 zones (monde, UE, France, Allemagne, Royaume-Uni, États-Unis, Chine, Inde, Japon,
 Ukraine, Roumanie, Moldavie, Russie, Brésil, Nigeria, Afrique, Amérique latine, Moyen-Orient…)
 et 9 couches : macro, marchés, entreprises, marchés publics, réglementation, comportements,
 société, tech et capital, actualité. Six adaptateurs couvrent tout : flux RSS/Atom, JSON

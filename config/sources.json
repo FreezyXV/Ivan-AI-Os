@@ -62,7 +62,7 @@
       "url": "https://www.bis.org/doclist/all_pressrels.rss"
     },
     {
-      "status": "active",
+      "status": "planned",
       "id": "imf-news",
       "name": "FMI — actualités",
       "publisher": "Fonds monétaire international",
@@ -71,7 +71,8 @@
       "lang": "en",
       "reliability": "officielle",
       "adapter": "feed",
-      "url": "https://www.imf.org/en/News/RSS?Language=ENG"
+      "url": "https://www.imf.org/en/News/RSS?Language=ENG",
+      "notes": "Vérifié le 2026-11-29 : HTTP 404, URL du flux à trouver."
     },
     {
       "status": "active",
@@ -122,7 +123,7 @@
       "url": "https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss"
     },
     {
-      "status": "active",
+      "status": "planned",
       "id": "destatis-press",
       "name": "Destatis — communiqués",
       "publisher": "Office fédéral de la statistique (DE)",
@@ -131,7 +132,8 @@
       "lang": "en",
       "reliability": "officielle",
       "adapter": "feed",
-      "url": "https://www.destatis.de/SiteGlobals/Functions/RSSFeed/EN/RSSNewsfeed/RSSNewsfeed.xml"
+      "url": "https://www.destatis.de/SiteGlobals/Functions/RSSFeed/EN/RSSNewsfeed/RSSNewsfeed.xml",
+      "notes": "Vérifié le 2026-11-29 : HTTP 404, URL du flux à trouver."
     },
     {
       "status": "active",
@@ -550,6 +552,8 @@
       "series": "Eurostat/une_rt_m/M.SA.TOTAL.PC_ACT.T.EA20",
       "unit": "%",
       "limit": 24,
+      "timeout_ms": 60000,
+      "pace_ms": 2000,
       "url": "https://api.db.nomics.world/v22/series/Eurostat/une_rt_m/M.SA.TOTAL.PC_ACT.T.EA20?observations=1&format=json"
     },
     {
@@ -565,6 +569,8 @@
       "series": "Eurostat/une_rt_m/M.SA.TOTAL.PC_ACT.T.FR",
       "unit": "%",
       "limit": 24,
+      "timeout_ms": 60000,
+      "pace_ms": 2000,
       "url": "https://api.db.nomics.world/v22/series/Eurostat/une_rt_m/M.SA.TOTAL.PC_ACT.T.FR?observations=1&format=json"
     },
     {
@@ -580,6 +586,8 @@
       "series": "Eurostat/ei_bssi_m_r2/M.BS-ESI-I.SA.EU27_2020",
       "unit": "indice",
       "limit": 24,
+      "timeout_ms": 60000,
+      "pace_ms": 2000,
       "url": "https://api.db.nomics.world/v22/series/Eurostat/ei_bssi_m_r2/M.BS-ESI-I.SA.EU27_2020?observations=1&format=json"
     },
     {
@@ -595,6 +603,8 @@
       "series": "Eurostat/ei_bsco_m/M.BS-CSMCI.SA.BAL.EU27_2020",
       "unit": "solde",
       "limit": 24,
+      "timeout_ms": 60000,
+      "pace_ms": 2000,
       "url": "https://api.db.nomics.world/v22/series/Eurostat/ei_bsco_m/M.BS-CSMCI.SA.BAL.EU27_2020?observations=1&format=json"
     },
     {
@@ -610,6 +620,8 @@
       "series": "Eurostat/sts_rb_q/Q.BKRT.B-S_X_O_S94.SCA.I21.EU27_2020",
       "unit": "indice",
       "limit": 24,
+      "timeout_ms": 60000,
+      "pace_ms": 2000,
       "url": "https://api.db.nomics.world/v22/series/Eurostat/sts_rb_q/Q.BKRT.B-S_X_O_S94.SCA.I21.EU27_2020?observations=1&format=json"
     },
     {
@@ -625,6 +637,8 @@
       "series": "Eurostat/sts_rb_q/Q.REG.B-S_X_O_S94.SCA.I21.EU27_2020",
       "unit": "indice",
       "limit": 24,
+      "timeout_ms": 60000,
+      "pace_ms": 2000,
       "url": "https://api.db.nomics.world/v22/series/Eurostat/sts_rb_q/Q.REG.B-S_X_O_S94.SCA.I21.EU27_2020?observations=1&format=json"
     },
     {
@@ -640,6 +654,8 @@
       "series": "Eurostat/sts_trtu_m/M.VOL_SLS.G47.SCA.I21.EU27_2020",
       "unit": "indice",
       "limit": 24,
+      "timeout_ms": 60000,
+      "pace_ms": 2000,
       "url": "https://api.db.nomics.world/v22/series/Eurostat/sts_trtu_m/M.VOL_SLS.G47.SCA.I21.EU27_2020?observations=1&format=json"
     },
     {
@@ -655,6 +671,8 @@
       "series": "IMF/PCPS/M.W00.PALLFNF.IX",
       "unit": "indice",
       "limit": 24,
+      "timeout_ms": 60000,
+      "pace_ms": 2000,
       "url": "https://api.db.nomics.world/v22/series/IMF/PCPS/M.W00.PALLFNF.IX?observations=1&format=json"
     },
     {
@@ -1142,6 +1160,7 @@
       "reliability": "agregateur",
       "adapter": "json",
       "limit": 40,
+      "pace_ms": 1500,
       "exclude": "^(Main_Page|Special:|Spécial:|Wikipedia:|Wikipédia:|Spezial:|Especial:|Speciale:|Specjalna:|Special:|Служебная:|Спеціальна:|特別:|Special:|Portal:|Pagina_principale|Hauptseite|Wikipedia:Hauptseite)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/{d-2:YYYY/MM/DD}",
       "map": {
@@ -1162,6 +1181,7 @@
       "reliability": "agregateur",
       "adapter": "json",
       "limit": 40,
+      "pace_ms": 1500,
       "exclude": "^(Main_Page|Special:|Spécial:|Wikipedia:|Wikipédia:|Spezial:|Especial:|Speciale:|Specjalna:|Special:|Служебная:|Спеціальна:|特別:|Special:|Portal:|Pagina_principale|Hauptseite|Wikipedia:Hauptseite)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/fr.wikipedia/all-access/{d-2:YYYY/MM/DD}",
       "map": {
@@ -1182,6 +1202,7 @@
       "reliability": "agregateur",
       "adapter": "json",
       "limit": 40,
+      "pace_ms": 1500,
       "exclude": "^(Main_Page|Special:|Spécial:|Wikipedia:|Wikipédia:|Spezial:|Especial:|Speciale:|Specjalna:|Special:|Служебная:|Спеціальна:|特別:|Special:|Portal:|Pagina_principale|Hauptseite|Wikipedia:Hauptseite)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/de.wikipedia/all-access/{d-2:YYYY/MM/DD}",
       "map": {
@@ -1202,6 +1223,7 @@
       "reliability": "agregateur",
       "adapter": "json",
       "limit": 40,
+      "pace_ms": 1500,
       "exclude": "^(Main_Page|Special:|Spécial:|Wikipedia:|Wikipédia:|Spezial:|Especial:|Speciale:|Specjalna:|Special:|Служебная:|Спеціальна:|特別:|Special:|Portal:|Pagina_principale|Hauptseite|Wikipedia:Hauptseite)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/es.wikipedia/all-access/{d-2:YYYY/MM/DD}",
       "map": {
@@ -1222,6 +1244,7 @@
       "reliability": "agregateur",
       "adapter": "json",
       "limit": 40,
+      "pace_ms": 1500,
       "exclude": "^(Main_Page|Special:|Spécial:|Wikipedia:|Wikipédia:|Spezial:|Especial:|Speciale:|Specjalna:|Special:|Служебная:|Спеціальна:|特別:|Special:|Portal:|Pagina_principale|Hauptseite|Wikipedia:Hauptseite)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/it.wikipedia/all-access/{d-2:YYYY/MM/DD}",
       "map": {
@@ -1242,6 +1265,7 @@
       "reliability": "agregateur",
       "adapter": "json",
       "limit": 40,
+      "pace_ms": 1500,
       "exclude": "^(Main_Page|Special:|Spécial:|Wikipedia:|Wikipédia:|Spezial:|Especial:|Speciale:|Specjalna:|Special:|Служебная:|Спеціальна:|特別:|Special:|Portal:|Pagina_principale|Hauptseite|Wikipedia:Hauptseite)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/pl.wikipedia/all-access/{d-2:YYYY/MM/DD}",
       "map": {
@@ -1262,6 +1286,7 @@
       "reliability": "agregateur",
       "adapter": "json",
       "limit": 40,
+      "pace_ms": 1500,
       "exclude": "^(Main_Page|Special:|Spécial:|Wikipedia:|Wikipédia:|Spezial:|Especial:|Speciale:|Specjalna:|Special:|Служебная:|Спеціальна:|特別:|Special:|Portal:|Pagina_principale|Hauptseite|Wikipedia:Hauptseite)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/ro.wikipedia/all-access/{d-2:YYYY/MM/DD}",
       "map": {
@@ -1282,6 +1307,7 @@
       "reliability": "agregateur",
       "adapter": "json",
       "limit": 40,
+      "pace_ms": 1500,
       "exclude": "^(Main_Page|Special:|Spécial:|Wikipedia:|Wikipédia:|Spezial:|Especial:|Speciale:|Specjalna:|Special:|Служебная:|Спеціальна:|特別:|Special:|Portal:|Pagina_principale|Hauptseite|Wikipedia:Hauptseite)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/uk.wikipedia/all-access/{d-2:YYYY/MM/DD}",
       "map": {
@@ -1302,6 +1328,7 @@
       "reliability": "agregateur",
       "adapter": "json",
       "limit": 40,
+      "pace_ms": 1500,
       "exclude": "^(Main_Page|Special:|Spécial:|Wikipedia:|Wikipédia:|Spezial:|Especial:|Speciale:|Specjalna:|Special:|Служебная:|Спеціальна:|特別:|Special:|Portal:|Pagina_principale|Hauptseite|Wikipedia:Hauptseite)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/ru.wikipedia/all-access/{d-2:YYYY/MM/DD}",
       "map": {
@@ -1322,6 +1349,7 @@
       "reliability": "agregateur",
       "adapter": "json",
       "limit": 40,
+      "pace_ms": 1500,
       "exclude": "^(Main_Page|Special:|Spécial:|Wikipedia:|Wikipédia:|Spezial:|Especial:|Speciale:|Specjalna:|Special:|Служебная:|Спеціальна:|特別:|Special:|Portal:|Pagina_principale|Hauptseite|Wikipedia:Hauptseite)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/ja.wikipedia/all-access/{d-2:YYYY/MM/DD}",
       "map": {
@@ -1342,6 +1370,7 @@
       "reliability": "agregateur",
       "adapter": "json",
       "limit": 40,
+      "pace_ms": 1500,
       "exclude": "^(Main_Page|Special:|Spécial:|Wikipedia:|Wikipédia:|Spezial:|Especial:|Speciale:|Specjalna:|Special:|Служебная:|Спеціальна:|特別:|Special:|Portal:|Pagina_principale|Hauptseite|Wikipedia:Hauptseite)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/zh.wikipedia/all-access/{d-2:YYYY/MM/DD}",
       "map": {
@@ -1362,6 +1391,7 @@
       "reliability": "agregateur",
       "adapter": "json",
       "limit": 40,
+      "pace_ms": 1500,
       "exclude": "^(Main_Page|Special:|Spécial:|Wikipedia:|Wikipédia:|Spezial:|Especial:|Speciale:|Specjalna:|Special:|Служебная:|Спеціальна:|特別:|Special:|Portal:|Pagina_principale|Hauptseite|Wikipedia:Hauptseite)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/pt.wikipedia/all-access/{d-2:YYYY/MM/DD}",
       "map": {
@@ -1382,6 +1412,7 @@
       "reliability": "agregateur",
       "adapter": "json",
       "limit": 40,
+      "pace_ms": 1500,
       "exclude": "^(Main_Page|Special:|Spécial:|Wikipedia:|Wikipédia:|Spezial:|Especial:|Speciale:|Specjalna:|Special:|Служебная:|Спеціальна:|特別:|Special:|Portal:|Pagina_principale|Hauptseite|Wikipedia:Hauptseite)",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/ar.wikipedia/all-access/{d-2:YYYY/MM/DD}",
       "map": {
@@ -1407,7 +1438,6 @@
         "items": "feed.results",
         "title": "name",
         "url": "url",
-        "date": "releaseDate",
         "summary": "{artistName}"
       }
     },
@@ -1427,7 +1457,6 @@
         "items": "feed.results",
         "title": "name",
         "url": "url",
-        "date": "releaseDate",
         "summary": "{artistName}"
       }
     },
@@ -1447,7 +1476,6 @@
         "items": "feed.results",
         "title": "name",
         "url": "url",
-        "date": "releaseDate",
         "summary": "{artistName}"
       }
     },
@@ -1467,7 +1495,6 @@
         "items": "feed.results",
         "title": "name",
         "url": "url",
-        "date": "releaseDate",
         "summary": "{artistName}"
       }
     },
@@ -1487,7 +1514,6 @@
         "items": "feed.results",
         "title": "name",
         "url": "url",
-        "date": "releaseDate",
         "summary": "{artistName}"
       }
     },
@@ -1507,7 +1533,6 @@
         "items": "feed.results",
         "title": "name",
         "url": "url",
-        "date": "releaseDate",
         "summary": "{artistName}"
       }
     },
@@ -1527,7 +1552,6 @@
         "items": "feed.results",
         "title": "name",
         "url": "url",
-        "date": "releaseDate",
         "summary": "{artistName}"
       }
     },
@@ -1547,7 +1571,6 @@
         "items": "feed.results",
         "title": "name",
         "url": "url",
-        "date": "releaseDate",
         "summary": "{artistName}"
       }
     },
@@ -1567,7 +1590,6 @@
         "items": "feed.results",
         "title": "name",
         "url": "url",
-        "date": "releaseDate",
         "summary": "{artistName}"
       }
     },
@@ -1587,7 +1609,6 @@
         "items": "feed.results",
         "title": "name",
         "url": "url",
-        "date": "releaseDate",
         "summary": "{artistName}"
       }
     },
@@ -1607,7 +1628,6 @@
         "items": "feed.results",
         "title": "name",
         "url": "url",
-        "date": "releaseDate",
         "summary": "{artistName}"
       }
     },
@@ -1627,7 +1647,6 @@
         "items": "feed.results",
         "title": "name",
         "url": "url",
-        "date": "releaseDate",
         "summary": "{artistName}"
       }
     },
@@ -1737,7 +1756,8 @@
       "lang": "en",
       "reliability": "agregateur",
       "adapter": "json",
-      "pace_ms": 6000,
+      "pace_ms": 12000,
+      "timeout_ms": 30000,
       "limit": 75,
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(recession%20OR%20layoffs%20OR%20bankruptcy%20OR%20insolvency)&mode=artlist&format=json&maxrecords=75&timespan=1d&sort=datedesc",
       "map": {
@@ -1758,7 +1778,8 @@
       "lang": "en",
       "reliability": "agregateur",
       "adapter": "json",
-      "pace_ms": 6000,
+      "pace_ms": 12000,
+      "timeout_ms": 30000,
       "limit": 75,
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22cost%20of%20living%22%20OR%20%22price%20hike%22%20OR%20%22cannot%20afford%22)&mode=artlist&format=json&maxrecords=75&timespan=1d&sort=datedesc",
       "map": {
@@ -1779,7 +1800,8 @@
       "lang": "en",
       "reliability": "agregateur",
       "adapter": "json",
-      "pace_ms": 6000,
+      "pace_ms": 12000,
+      "timeout_ms": 30000,
       "limit": 75,
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(shortage%20OR%20%22supply%20crunch%22%20OR%20backlog)&mode=artlist&format=json&maxrecords=75&timespan=1d&sort=datedesc",
       "map": {
@@ -1800,7 +1822,8 @@
       "lang": "en",
       "reliability": "agregateur",
       "adapter": "json",
-      "pace_ms": 6000,
+      "pace_ms": 12000,
+      "timeout_ms": 30000,
       "limit": 75,
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22new%20law%22%20OR%20%22ban%20on%22%20OR%20mandatory%20OR%20%22comes%20into%20force%22)&mode=artlist&format=json&maxrecords=75&timespan=1d&sort=datedesc",
       "map": {
@@ -1821,7 +1844,8 @@
       "lang": "en",
       "reliability": "agregateur",
       "adapter": "json",
-      "pace_ms": 6000,
+      "pace_ms": 12000,
+      "timeout_ms": 30000,
       "limit": 75,
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22record%20demand%22%20OR%20%22sold%20out%22%20OR%20%22waiting%20list%22)&mode=artlist&format=json&maxrecords=75&timespan=1d&sort=datedesc",
       "map": {
@@ -1842,7 +1866,8 @@
       "lang": "en",
       "reliability": "agregateur",
       "adapter": "json",
-      "pace_ms": 6000,
+      "pace_ms": 12000,
+      "timeout_ms": 30000,
       "limit": 75,
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22aging%20population%22%20OR%20%22elderly%20care%22%20OR%20%22birth%20rate%22)&mode=artlist&format=json&maxrecords=75&timespan=1d&sort=datedesc",
       "map": {
@@ -1863,7 +1888,8 @@
       "lang": "en",
       "reliability": "agregateur",
       "adapter": "json",
-      "pace_ms": 6000,
+      "pace_ms": 12000,
+      "timeout_ms": 30000,
       "limit": 75,
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(heatwave%20OR%20drought%20OR%20flooding)%20business&mode=artlist&format=json&maxrecords=75&timespan=1d&sort=datedesc",
       "map": {
@@ -1884,7 +1910,8 @@
       "lang": "en",
       "reliability": "agregateur",
       "adapter": "json",
-      "pace_ms": 6000,
+      "pace_ms": 12000,
+      "timeout_ms": 30000,
       "limit": 75,
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22remote%20work%22%20OR%20%22four-day%20week%22%20OR%20%22side%20hustle%22%20OR%20freelancers)&mode=artlist&format=json&maxrecords=75&timespan=1d&sort=datedesc",
       "map": {
@@ -1905,7 +1932,8 @@
       "lang": "en",
       "reliability": "agregateur",
       "adapter": "json",
-      "pace_ms": 6000,
+      "pace_ms": 12000,
+      "timeout_ms": 30000,
       "limit": 75,
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22AI%20adoption%22%20OR%20automation)%20%22small%20business%22&mode=artlist&format=json&maxrecords=75&timespan=1d&sort=datedesc",
       "map": {
@@ -1926,7 +1954,8 @@
       "lang": "en",
       "reliability": "agregateur",
       "adapter": "json",
-      "pace_ms": 6000,
+      "pace_ms": 12000,
+      "timeout_ms": 30000,
       "limit": 75,
       "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(%22mental%20health%22%20OR%20loneliness%20OR%20obesity)&mode=artlist&format=json&maxrecords=75&timespan=1d&sort=datedesc",
       "map": {
@@ -2034,7 +2063,7 @@
       "url": "https://inc42.com/feed/"
     },
     {
-      "status": "active",
+      "status": "planned",
       "id": "tech-in-asia",
       "name": "Tech in Asia",
       "publisher": "Tech in Asia",
@@ -2043,7 +2072,8 @@
       "lang": "en",
       "reliability": "presse",
       "adapter": "feed",
-      "url": "https://www.techinasia.com/feed"
+      "url": "https://www.techinasia.com/feed",
+      "notes": "Vérifié le 2026-11-29 : HTTP 403, le site refuse les robots (refus respecté)."
     },
     {
       "status": "active",
@@ -2106,7 +2136,7 @@
       "url": "https://www.lemonde.fr/economie/rss_full.xml"
     },
     {
-      "status": "active",
+      "status": "planned",
       "id": "lesechos-economie",
       "name": "Les Échos — économie",
       "publisher": "Les Échos",
@@ -2115,7 +2145,8 @@
       "lang": "fr",
       "reliability": "presse",
       "adapter": "feed",
-      "url": "https://services.lesechos.fr/rss/les-echos-economie.xml"
+      "url": "https://services.lesechos.fr/rss/les-echos-economie.xml",
+      "notes": "Vérifié le 2026-11-29 : HTTP 403, le site refuse les robots (refus respecté)."
     },
     {
       "status": "active",
@@ -2190,7 +2221,7 @@
       "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/economia/portada"
     },
     {
-      "status": "active",
+      "status": "planned",
       "id": "corriere-economia",
       "name": "Corriere della Sera — économie",
       "publisher": "Corriere della Sera",
@@ -2199,7 +2230,8 @@
       "lang": "it",
       "reliability": "presse",
       "adapter": "feed",
-      "url": "https://xml2.corriereobjects.it/rss/economia.xml"
+      "url": "https://xml2.corriereobjects.it/rss/economia.xml",
+      "notes": "Vérifié le 2026-11-29 : flux figé (dernier article en janvier 2024)."
     },
     {
       "status": "active",
@@ -2286,7 +2318,7 @@
       "url": "https://newsmaker.md/rss/"
     },
     {
-      "status": "active",
+      "status": "planned",
       "id": "epravda-ua",
       "name": "Ekonomichna Pravda",
       "publisher": "Ekonomichna Pravda",
@@ -2295,10 +2327,11 @@
       "lang": "uk",
       "reliability": "presse",
       "adapter": "feed",
-      "url": "https://www.epravda.com.ua/rss/"
+      "url": "https://www.epravda.com.ua/rss/",
+      "notes": "Vérifié le 2026-11-29 : HTTP 403, le site refuse les robots (refus respecté)."
     },
     {
-      "status": "active",
+      "status": "planned",
       "id": "kyiv-independent",
       "name": "The Kyiv Independent",
       "publisher": "The Kyiv Independent",
@@ -2307,7 +2340,8 @@
       "lang": "en",
       "reliability": "presse",
       "adapter": "feed",
-      "url": "https://kyivindependent.com/rss/"
+      "url": "https://kyivindependent.com/rss/",
+      "notes": "Vérifié le 2026-11-29 : HTTP 404, URL du flux à trouver."
     },
     {
       "status": "active",
