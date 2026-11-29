@@ -1,0 +1,16 @@
+{
+  "name": "ivan-ai-os",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Jarvis v2 : veille mondiale, opportunités business transposées en France, finance personnelle.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test 'test/*.test.js' 'skills/test/*.test.mjs'",
+    "sources": "node src/cli.js sources",
+    "verify-sources": "node src/cli.js verify-sources",
+    "collect": "node src/cli.js collect",
+    "fiche": "node src/cli.js fiche",
+    "skills": "node skills/tools/registry.mjs"
+  }
+}

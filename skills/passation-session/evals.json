@@ -12,8 +12,8 @@
       "attendu": "revue-croisee"
     },
     {
-      "demande": "Envoie le résumé sur Telegram",
-      "attendu": "rapport-telegram"
+      "demande": "Fais-moi le brief marché du jour",
+      "attendu": "finance-engine"
     }
   ],
   "livrable": "Bloc de passation de 30 lignes au plus : état vérifié, preuves, décisions, points ouverts, une prochaine action exécutable."

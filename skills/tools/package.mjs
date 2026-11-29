@@ -1,7 +1,6 @@
 // Package skills for runtimes that cannot read the repository (claude.ai upload,
 // OpenClaw skills folder). Profile skills get the private profile copied in.
-// Usage: node skills/tools/package.mjs [--out NEW_DIR] [--profile FILE] [--openclaw] [--manager ROUTE] [name ...]
-// --manager keeps only the skills listed by that manager in agents/managers/.
+// Usage: node skills/tools/package.mjs [--out NEW_DIR] [--profile FILE] [--openclaw] [name ...]
 // --openclaw (Ivan's decision 2026-09-29): drop the "Clients" and "Cadre d'investissement"
 // profile sections, exclude finance skills and remove any pointer to the full local profile.
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
@@ -9,7 +8,6 @@ import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { OPENCLAW_DROPPED_SECTIONS, OPENCLAW_EXCLUDED_MANAGERS, SKILLS_ROOT, buildRegistry, privateTermsFrom } from "./registry.mjs";
-import { skillsForRoute } from "../../agents/tools/managers.mjs";
 
 export { OPENCLAW_DROPPED_SECTIONS, OPENCLAW_EXCLUDED_MANAGERS };
 
@@ -87,10 +85,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const take = flag => { const i = args.indexOf(flag); return i < 0 ? undefined : args.splice(i, 2)[1]; };
   const out = take("--out") ?? path.join(homedir(), ".ivan-ai-os", "skills-dist");
   const profile = take("--profile") ?? process.env.IVAN_PROFILE_PATH ?? path.join(homedir(), ".ivan-ai-os", "profil.md");
-  const route = take("--manager");
   const openclaw = args.includes("--openclaw");
-  let names = args.filter(a => a !== "--openclaw");
-  if (route) names = skillsForRoute(route);
+  const names = args.filter(a => a !== "--openclaw");
   const result = packageSkills({ out, profile, openclaw, names });
   console.log(JSON.stringify(result, null, 2));
   if (result.skipped.length) console.error(`Skipped (profile missing or excluded for OpenClaw): ${result.skipped.join(", ")}`);

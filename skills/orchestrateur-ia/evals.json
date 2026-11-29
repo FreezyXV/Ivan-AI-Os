@@ -12,8 +12,8 @@
       "attendu": "dev-studio"
     },
     {
-      "demande": "Analyse cette offre de Business Analyst à Luxembourg",
-      "attendu": "job-application-optimizer"
+      "demande": "Trouve des opportunités business à partir de la conjoncture mondiale",
+      "attendu": "business-engine"
     }
   ],
   "livrable": "Un outil recommandé par tâche, un prompt ou une commande prêt à coller, une estimation de coût (quota ou €)."

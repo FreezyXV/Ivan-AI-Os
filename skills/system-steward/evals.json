@@ -12,8 +12,8 @@
       "attendu": "memoire-obsidian"
     },
     {
-      "demande": "Calibre Jev",
-      "attendu": "calibration-jev"
+      "demande": "Vérifie les chiffres de cette fiche avant de me l’envoyer",
+      "attendu": "verification-affirmations"
     }
   ],
   "livrable": "Rapport du jardinier et de l'audit, propositions seulement, aucune note modifiée, résumé Telegram si quelque chose est à corriger."

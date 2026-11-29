@@ -1,74 +1,45 @@
-# Ivan AI OS
+# Ivan AI OS — Jarvis v2
 
-Private, policy-governed AI operating system coordinating multiple models and specialist agents across business discovery, career, finance, software engineering, and Anakalypto.
-
-## Core principle
-
-```
-LLM = perceive / reason / create
-Jev = classify / score / decide / verify
-Code = execute deterministically
-Memory = retain verified knowledge
-Human = strategy + irreversible approval
-```
-
-The system aims for useful autonomy with minimal premium-token usage and strong controls around irreversible actions.
-
-## Control plane
+Assistant personnel d'Ivan : veille mondiale permanente, opportunités business transposées en
+France (micro-entreprise, tous secteurs), finance personnelle. Lire d'abord [IDEOLOGIE.md](IDEOLOGIE.md),
+puis [docs/JARVIS-V2.md](docs/JARVIS-V2.md).
 
 ```
-Ivan
-  ↓
-Telegram / Mac
-  ↓
-OpenClaw — Chief of Staff
-  ↓
-Jev Decision Gateway
-  ↓
-Manager
-  ├── Business
-  ├── Career
-  ├── Finance
-  ├── Knowledge / Anakalypto
-  ├── Engineering
-  └── System
-  ↓
-Ephemeral workers
-  ↓
-Jev pre-action gate
-  ↓
-Tools / MCP / code
-  ↓
-Jev post-action + final gate
-  ↓
-Memory + report
+Code    collecte et vérifie (178 sources mondiales, sans LLM)
+LLM     relie les signaux, déroule la chaîne d'effets, imagine les solutions
+Ivan    décide, teste, et seul engage l'irréversible
 ```
 
-## Repository structure
+## Structure
 
-- `constitution/` — non-negotiable operating rules.
-- `policies/` — machine-readable policy catalog.
-- `agents/` — persistent managers and worker contracts.
-- `skills/` — reusable capabilities.
-- `hooks/` — runtime adapters.
-- `services/jev-gateway/` — common decision API.
-- `schemas/` — shared contracts.
-- `workflows/` — business, career, finance, engineering, Anakalypto.
-- `memory/` — memory architecture and Dream consolidation.
-- `evals/` — regression and safety evaluations.
-- `infrastructure/` — Docker/VPS deployment.
-- `docs/` — architecture and roadmap.
+| Dossier | Contenu |
+|---|---|
+| `src/core/` | Utilitaires communs : HTTP borné, dates, texte, empreintes, erreurs |
+| `src/sources/` | Catalogue, 6 adaptateurs (RSS/Atom, JSON, BCE, DBnomics, FRED, Kraken), collecte, vérification |
+| `src/opportunities/` | Fiche « chaîne d'effets », validation, grille /30, rendu Markdown |
+| `src/finance/` | DCA : écart à l'allocation cible, répartition du versement en achats seuls |
+| `config/sources.json` | Catalogue déclaratif des sources (zones, couches, fiabilité) |
+| `templates/` | Format de fiche opportunité et exemple |
+| `skills/` | Savoir-faire des quatre domaines (Business, Finance, Engineering, System) |
+| `constitution/` | Règles non négociables |
+| `.github/workflows/` | Tests, vérification des sources, collecte planifiée |
 
-## Safety boundary
+## Commandes
 
-Agents may research, analyze, write project files, prepare code, maintain memory, and propose actions.
+```bash
+npm test                                         # tous les tests
+node src/cli.js sources                          # répartition du catalogue
+node src/cli.js verify-sources --only ecb-press  # vérifier une ou plusieurs sources
+node src/cli.js collect --out data               # collecter (data/ est hors Git)
+node src/cli.js fiche templates/fiche-opportunite.example.json
+node src/cli.js dca repartir 1000                # allocation privée ~/.ivan-ai-os/finance/allocation.json
+```
 
-They must not autonomously spend money, execute financial transactions, contact third parties, expose secrets, weaken kernel policies, erase audit history, or make irreversible production changes outside explicit policy.
+Node 22, aucune dépendance. L'ancien pilote est conservé sous le tag `pilot-v0`
+(voir [docs/MIGRATION.md](docs/MIGRATION.md)).
 
-See `constitution/CONSTITUTION.md`.
+## Limite de sécurité
 
-## Development model
-
-`main` stays stable. Substantial changes land through reviewed branches and pull requests.
-
-Current milestone: **Foundation v1 — Control Plane + Jev Gateway + Memory + Policy Kernel**.
+Recherche, analyse, rédaction et préparation sont autonomes. Paiement, transaction, contact
+d'un tiers, publication et action irréversible exigent le GO d'Ivan
+([constitution](constitution/CONSTITUTION.md)).

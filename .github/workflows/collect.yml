@@ -1,0 +1,45 @@
+name: collect
+
+# Collecte la veille mondiale sans LLM. Les observations sont publiées en artefact :
+# aucune donnée n'est commitée, `main` reste la seule branche.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restaurer l'index des observations déjà vues
+        uses: actions/cache/restore@v4
+        with:
+          path: data/state
+          key: jarvis-state-${{ github.run_id }}
+          restore-keys: jarvis-state-
+      - run: node src/cli.js collect --out data | tee collect-summary.json
+      - name: Sauvegarder l'index
+        uses: actions/cache/save@v4
+        with:
+          path: data/state
+          key: jarvis-state-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: observations-${{ github.run_id }}
+          path: |
+            data/observations
+            collect-summary.json
+          retention-days: 30
+          if-no-files-found: ignore

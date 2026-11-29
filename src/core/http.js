@@ -1,0 +1,66 @@
+import { JarvisError, fail } from './errors.js';
+
+const USER_AGENT = process.env.JARVIS_USER_AGENT || 'veille-bot/2.0 (personal research)';
+
+/** Jeu de caractères déclaré par l'en-tête HTTP ou le prologue XML, sinon UTF-8. */
+function charsetOf(contentType, head) {
+  const declared = /charset=["']?([\w-]+)/i.exec(contentType ?? '')?.[1]
+    ?? /<\?xml[^>]*encoding=["']([\w-]+)["']/i.exec(head)?.[1];
+  try {
+    return new TextDecoder(declared ?? 'utf-8');
+  } catch {
+    return new TextDecoder('utf-8');
+  }
+}
+
+/**
+ * Lecture HTTPS bornée : délai, taille maximale, aucune redirection hors HTTPS.
+ * Le corps d'une réponse en erreur n'est jamais lu ni propagé.
+ */
+export async function fetchText(url, { fetchImpl = fetch, timeoutMs = 20_000, maxBytes = 3_000_000, accept = '*/*' } = {}) {
+  if (!url.startsWith('https://')) fail('HTTP_NOT_HTTPS');
+  let response;
+  try {
+    response = await fetchImpl(url, {
+      redirect: 'follow',
+      signal: AbortSignal.timeout(timeoutMs),
+      headers: { 'user-agent': USER_AGENT, accept }
+    });
+  } catch (error) {
+    fail(error?.name === 'TimeoutError' ? 'HTTP_TIMEOUT' : 'HTTP_UNREACHABLE');
+  }
+  if (response.url && !response.url.startsWith('https://')) fail('HTTP_REDIRECT_NOT_HTTPS');
+  if (!response.ok) fail(`HTTP_${response.status}`);
+
+  const bytes = await readBounded(response, maxBytes);
+  const decoder = charsetOf(response.headers?.get?.('content-type'), bytes.subarray(0, 200).toString('latin1'));
+  return decoder.decode(bytes);
+}
+
+async function readBounded(response, maxBytes) {
+  const reader = response.body?.getReader?.();
+  if (!reader) {
+    const buffer = Buffer.from(await response.arrayBuffer());
+    if (buffer.byteLength > maxBytes) fail('HTTP_TOO_LARGE');
+    return buffer;
+  }
+  const chunks = [];
+  let size = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > maxBytes) fail('HTTP_TOO_LARGE');
+      chunks.push(value);
+    }
+  } catch (error) {
+    if (error instanceof JarvisError) throw error;
+    fail(error?.name === 'TimeoutError' ? 'HTTP_TIMEOUT' : 'HTTP_READ_FAILED');
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+  return Buffer.concat(chunks);
+}
+
+export const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));

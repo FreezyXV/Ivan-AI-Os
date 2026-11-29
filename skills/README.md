@@ -1,81 +1,45 @@
-# Skills Registry
+# Skills
 
-Skills are reusable procedural knowledge, stored once and adapted to individual runtimes.
+Savoir-faire réutilisable, écrit une fois et lu par Claude Code, Codex, claude.ai et OpenClaw.
+Le code exécutable vit dans `src/` ; un skill décrit quand et comment l'utiliser.
 
-Principles:
-- provider-neutral core whenever possible;
-- explicit inputs/outputs;
-- minimal permissions;
-- pinned provenance/version;
-- tests before promotion;
-- no secrets;
-- no autonomous installation from the Internet.
+| Domaine | Skills |
+|---|---|
+| Business | `business-engine` |
+| Finance | `finance-engine`, `veille-investissements` |
+| Engineering | `dev-studio`, `design-original`, `revue-croisee`, `revue-securite-diff` |
+| System | `memoire-obsidian`, `system-steward`, `verification-affirmations`, `recherche-sourcee`, `gros-document`, `orchestrateur-ia`, `passation-session` |
 
-## Promotion pipeline
-```
-external skill
-   ↓
-quarantine
-   ↓
-static inspection
-   ↓
-Claude review + Codex review
-   ↓
-risk/policy classification
-   ↓
-sandbox test
-   ↓
-human approval for privileged skills
-   ↓
-registry
-```
+## Format
 
-Initial families: research, evidence-validation, opportunity-discovery, market-validation, multilingual-arbitrage, job-discovery, job-scoring, CV-tailoring, ETF/crypto research, product requirements, architecture, code review, testing, design, motion, fact-checking, learning design, interactive visualization, Obsidian write and Telegram report.
+Un dossier par skill : `skills/<nom>/SKILL.md` au format Agent Skills, plus `evals.json`
+(3 demandes qui doivent le déclencher, 2 qui doivent en déclencher un autre, le livrable attendu).
 
-## Format (v1, 2026-09-29)
-
-One directory per skill: `skills/<name>/SKILL.md` in the Agent Skills format read by Claude Code,
-Codex and OpenClaw. Frontmatter keys: `name` (= directory), `description` (trigger, ≤ 1024 chars),
-optional `license`/`compatibility`/`allowed-tools`, and `metadata`:
-
-| Key | Values |
+| Clé `metadata` | Valeurs |
 |---|---|
 | `version` | semver |
-| `famille` | free label (research, career, engineering…) |
-| `manager` | `business` `career` `finance` `knowledge` `engineering` `system` — same labels as Jev routing |
+| `famille` | libellé libre |
+| `manager` | `business` `finance` `engineering` `system` |
 | `risque` | `lecture` `brouillon` `ecriture-depot` `action-externe` |
-| `profil` | `oui` if the skill reads the private profile `profil.md` |
+| `profil` | `oui` si le skill lit le profil privé `profil.md` |
 | `statut` | `actif` `brouillon` |
-| `provenance` | origin and adaptation date |
+| `provenance` | origine et date d'adaptation |
 
-## Private profile
+Un skill qui lance une commande déclare `compatibility` et, s'il cible OpenClaw (sans shell),
+donne une consigne « Sans shell (OpenClaw) ».
 
-Personal data (clients, experience, languages, investment frame) never enters the repository.
-The real profile lives at `~/.ivan-ai-os/profil.md` (mode 600); `skills/_profil/profil.example.md`
-shows its sections. Skills with `profil: "oui"` read it at runtime.
+## Profil privé
 
-## Commands
+Les données personnelles n'entrent jamais dans le dépôt. Le profil réel est
+`~/.ivan-ai-os/profil.md` (mode 600) ; `skills/_profil/` en montre les sections.
+
+## Commandes
 
 ```bash
-node skills/tools/registry.mjs                        # validate every skill
-IVAN_PROFILE_PATH=~/.ivan-ai-os/profil.md node skills/tools/registry.mjs   # + private-name leak check
-node --test 'skills/test/*.test.mjs' 'agents/test/*.test.mjs'   # registry, packaging, managers, Anakalypto
-node skills/tools/package.mjs [--out DIR] [name…]     # claude.ai: ~/.ivan-ai-os/skills-dist (full profile)
-node skills/tools/package.mjs --openclaw --out ~/.ivan-ai-os/skills-openclaw   # no clients/finances, no finance skills
-node skills/tools/package.mjs --openclaw --manager career --out DIR          # one manager's skills only
+node skills/tools/registry.mjs                                   # valide chaque skill
+IVAN_PROFILE_PATH=~/.ivan-ai-os/profil.md node skills/tools/registry.mjs   # + contrôle de fuite de noms privés
+node skills/tools/package.mjs [--out DIR] [nom…]                 # paquet claude.ai (profil complet)
+node skills/tools/package.mjs --openclaw --out DIR               # paquet OpenClaw (sans clients ni finances)
 ```
 
-Packages go to a new or empty directory outside any Git checkout (delete the previous build
-first); links in sources or outputs are refused. Upload a packaged folder to claude.ai, or copy it
-into an OpenClaw/Codex skills directory, after review.
-
-## Runtimes
-
-- Claude Code and Codex (this repository): `.claude/skills/` and `.agents/skills/` link only
-  engineering/system skills that need no private profile (checked by the tests).
-- OpenClaw: `--openclaw` packages installed by Codex; the skills watcher refreshes them.
-
-## Trigger evaluations
-
-`skills/<name>/evals.json` (optional, validated): 3 prompts that must trigger the skill, 2 near misses
-with the skill that should win instead, 1 verifiable deliverable. Synthetic cases only.
+Les paquets vont dans un dossier neuf hors de tout dépôt Git ; les liens sont refusés.

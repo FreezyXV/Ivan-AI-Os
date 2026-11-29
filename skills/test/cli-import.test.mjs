@@ -9,10 +9,8 @@ import { fileURLToPath } from "node:url";
 // Reproduced by Codex during a restore on a copy: importing a skill module from stdin
 // (`node --input-type=module -`, process.argv[1] === "-") threw ENOENT in the CLI guard.
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
-const MODULES = ["jev-decision/scripts/classify.mjs", "business-engine/scripts/signals.mjs", "finance-engine/scripts/veille.mjs",
-  "finance-engine/scripts/dca.mjs", "memoire-obsidian/scripts/memoire.mjs", "system-steward/scripts/audit.mjs",
-  "system-steward/scripts/jardinier.mjs", "usine-logicielle/scripts/usine.mjs", "verification-affirmations/scripts/affirmations.mjs",
-  "encyclopedie-anakalypto/scripts/sujets.mjs", "encyclopedie-anakalypto/scripts/porte_jev.mjs"];
+const MODULES = ["memoire-obsidian/scripts/memoire.mjs", "system-steward/scripts/audit.mjs",
+  "system-steward/scripts/jardinier.mjs", "verification-affirmations/scripts/affirmations.mjs"];
 
 test("every skill module imports from stdin without running its CLI or touching the network", () => {
   for (const m of MODULES) {

@@ -1,15 +1,15 @@
 ---
 name: verification-affirmations
-description: Vérification des faits par règles de preuve codées - registre d'affirmations (chiffres, dates, définitions, relations) liées à leurs sources, niveau de fiabilité des domaines, deux sources indépendantes pour tout chiffre ou date, détection des valeurs divergentes, section Faits clés et Sources générée à partir des seules affirmations confirmées, choix du visuel. Utiliser avant de publier un article Anakalypto, un document ou une recherche contenant des chiffres, dates ou affirmations factuelles, ou quand Ivan dit "vérifie", "fact-check", "c'est sûr ce chiffre ?".
+description: Vérification des faits par règles de preuve codées - registre d'affirmations (chiffres, dates, définitions, relations) liées à leurs sources, niveau de fiabilité des domaines, deux sources indépendantes pour tout chiffre ou date, détection des valeurs divergentes, section Faits clés et Sources générée à partir des seules affirmations confirmées, choix du visuel. Utiliser avant d'envoyer une fiche opportunité, un dossier d'actif, un document ou une recherche contenant des chiffres, dates ou affirmations factuelles, ou quand Ivan dit "vérifie", "fact-check", "c'est sûr ce chiffre ?".
 compatibility: "claude-code, codex"
 metadata:
   version: "1.0.0"
   famille: knowledge
-  manager: knowledge
+  manager: system
   risque: lecture
   profil: "non"
   statut: actif
-  provenance: "Ivan-AI-Os, roadmap v1 section 13 (Anakalypto Engine : claims, fact-check, evidence confidence, visual router), 2026-09-29"
+  provenance: "Ivan-AI-Os v1 (moteur de vérification des affirmations), conservé en v2 le 2026-11-29"
 ---
 # Vérification des affirmations
 

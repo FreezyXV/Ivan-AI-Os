@@ -12,8 +12,8 @@
       "attendu": "recherche-sourcee"
     },
     {
-      "demande": "Prévient Ivan sur Telegram",
-      "attendu": "rapport-telegram"
+      "demande": "Fais-moi le rapport d’opportunités du lundi",
+      "attendu": "business-engine"
     }
   ],
   "livrable": "Plan validé par Ivan avant rédaction, sections rédigées une par une, checklist de relecture passée, aucune affirmation sans source."

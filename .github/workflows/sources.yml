@@ -1,0 +1,31 @@
+name: sources
+
+# Vérifie que chaque source active du catalogue répond et se lit correctement.
+on:
+  push:
+    paths:
+      - 'config/sources.json'
+      - 'src/**'
+  workflow_dispatch:
+  schedule:
+    - cron: '41 5 * * 1' # chaque lundi, avant le rapport d'opportunités
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node src/cli.js verify-sources --json sources-report.json --markdown sources-report.md
+      - run: cat sources-report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sources-report
+          path: sources-report.*
+          retention-days: 30

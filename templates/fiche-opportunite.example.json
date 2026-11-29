@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "id": "exemple-format-ralentissement",
+  "date": "2026-11-29",
+  "phenomene": {
+    "titre": "EXEMPLE DE FORMAT — ralentissement économique et ménages qui arbitrent",
+    "confiance": 3,
+    "tendance": "hausse",
+    "horizon": "6-24 mois",
+    "zones": [
+      "FR",
+      "EU"
+    ]
+  },
+  "constat": {
+    "texte": "Contenu fictif illustrant la structure : deux indicateurs se dégradent en même temps (chômage et défaillances), selon deux éditeurs distincts.",
+    "sources": [
+      {
+        "url": "https://example.org/indicateur-chomage",
+        "editeur": "Institut A (exemple)",
+        "date": "2026-11-20"
+      },
+      {
+        "url": "https://example.org/defaillances",
+        "editeur": "Institut B (exemple)",
+        "date": "2026-11-18"
+      }
+    ]
+  },
+  "precedents": [
+    {
+      "periode": "2008-2009",
+      "lieu": "Europe et États-Unis",
+      "comportements": "Report vers l'occasion, la réparation et les marques moins chères ; recherche d'un revenu d'appoint.",
+      "gagnants": "Modèles à bas coût et plateformes d'occasion (à documenter avec sources dans une vraie fiche)."
+    }
+  ],
+  "projection": {
+    "favorable": "Ralentissement court, rebond dans l'année.",
+    "central": "Stagnation sur 12 à 18 mois, pouvoir d'achat sous pression.",
+    "defavorable": "Récession installée, hausse durable du chômage.",
+    "indicateurs": [
+      "taux de chômage",
+      "défaillances d'entreprises",
+      "confiance des ménages"
+    ]
+  },
+  "comportements": {
+    "menages": "Arbitrent vers le moins cher et cherchent à faire durer ce qu'ils possèdent.",
+    "entreprises": "Coupent les dépenses non essentielles et cherchent des gains de trésorerie.",
+    "etat": "Dispositifs d'aide ciblés possibles."
+  },
+  "besoins": [
+    {
+      "qui": "Ménages modestes (exemple)",
+      "probleme": "Budget contraint sur un poste de dépense récurrent.",
+      "cout_actuel": "À chiffrer depuis une source dans une vraie fiche.",
+      "contournement": "Renoncement ou solutions bricolées."
+    }
+  ],
+  "solutions": [
+    {
+      "idee": "Solution A (exemple)",
+      "forme": "service-local",
+      "modele_revenu": "prix à l'acte",
+      "capital": "moins-1k",
+      "micro_entreprise": true
+    },
+    {
+      "idee": "Solution B (exemple)",
+      "forme": "abonnement",
+      "modele_revenu": "abonnement mensuel",
+      "capital": "1k-10k",
+      "micro_entreprise": true
+    },
+    {
+      "idee": "Solution C (exemple)",
+      "forme": "marketplace",
+      "modele_revenu": "commission",
+      "capital": "plus-10k",
+      "micro_entreprise": false
+    }
+  ],
+  "france": {
+    "presence": "emergent",
+    "adaptation": "Exemple : le modèle observé à l'étranger existe en France sous une forme artisanale, sans acteur structuré.",
+    "contraintes": "Exemple : activité compatible micro-entreprise ; vérifier une éventuelle réglementation sectorielle."
+  },
+  "pourquoi_maintenant": {
+    "fenetre": "Le besoin apparaît avant que les acteurs installés n'adaptent leur offre.",
+    "fermeture": "Arrivée d'une offre bas coût d'un grand acteur."
+  },
+  "avocat_du_diable": {
+    "argument": "Un ménage contraint dépense moins partout, y compris pour une solution d'économie.",
+    "modele": "second modèle (exemple)"
+  },
+  "test_7_jours": {
+    "action": "Page de présentation et formulaire de pré-inscription, diffusés par Ivan dans deux communautés.",
+    "cout_eur": 0,
+    "critere_succes": "20 inscriptions qualifiées en 7 jours."
+  },
+  "patrimoine": {
+    "secteurs": [
+      "distribution à bas coût"
+    ],
+    "actifs": []
+  },
+  "score": {
+    "phenomene": 3,
+    "besoin": 4,
+    "paiement": 2,
+    "timing": 3,
+    "faisabilite": 4,
+    "concurrence": 2
+  },
+  "decision": null
+}

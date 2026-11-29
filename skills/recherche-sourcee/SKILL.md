@@ -1,10 +1,10 @@
 ---
 name: recherche-sourcee
-description: Recherche approfondie, sourcée et économe en tokens. Utiliser dès qu'Ivan demande de rechercher, comparer, vérifier, faire une veille, un benchmark, une fiche entreprise, marché, pays, outil ou concurrent (Luxembourg, ESN, salaires, SaaS, IA...), même s'il ne dit pas "recherche". Ne pas utiliser pour une question factuelle simple qui tient en une recherche.
+description: Recherche approfondie, sourcée et économe en tokens. Utiliser dès qu'Ivan demande de rechercher, comparer, vérifier, faire une veille, un benchmark, une fiche entreprise, marché, pays, outil ou concurrent (marchés, pays, secteurs, tendances mondiales, SaaS, IA...), même s'il ne dit pas "recherche". Ne pas utiliser pour une question factuelle simple qui tient en une recherche.
 metadata:
   version: "1.2.0"
   famille: research
-  manager: knowledge
+  manager: system
   risque: lecture
   profil: "oui"
   statut: actif
@@ -19,7 +19,7 @@ metadata:
    sous-question. Sources primaires d'abord (site officiel, régulateur, rapport annuel,
    documentation), presse sérieuse ensuite, forums en dernier.
 3. **Trier sans lire** quand les résultats sont nombreux : pertinence par règle simple (source,
-   date, titre), ou par Jev dès qu'une question de tri existe (skill `jev-decision`).
+   date, titre), ou par un tri en lot bon marché quand le volume le justifie.
 4. **Lire au lieu de survoler** : ouvrir (fetch) les 2–3 pages clés plutôt que se fier aux extraits.
 5. **Vérifier les points critiques** : chiffres, dates, prix, lois → 2 sources concordantes, sinon
    le signaler. Plus de 3 chiffres : registre `verification-affirmations` plutôt qu'une relecture.

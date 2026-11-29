@@ -4,7 +4,7 @@ description: Production de documents longs et rigoureux (rapport, CDC, audit, pr
 metadata:
   version: "1.1.0"
   famille: writing
-  manager: knowledge
+  manager: system
   risque: brouillon
   profil: "non"
   statut: actif

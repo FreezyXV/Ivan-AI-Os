@@ -2,13 +2,19 @@
   "skill": "business-engine",
   "version": 1,
   "positifs": [
-    "Lance le cycle business de la semaine et donne-moi le top 3",
-    "Trouve-moi des opportunités d'arbitrage ou de service rentables en moins d'un mois",
-    "Voici une alerte Sentinelle business : qu'est-ce que ça vaut ?"
+    "Qu'est-ce que la hausse des faillites en Europe implique comme opportunités pour moi en France ?",
+    "Fais-moi le rapport d'opportunités du lundi",
+    "Il se passe quoi dans le monde dont je pourrais tirer un business en micro-entreprise ?"
   ],
   "negatifs": [
-    {"demande": "Évalue en détail cette idée précise de SaaS pour les dentistes", "attendu": "veille-niches"},
-    {"demande": "Construis le MVP de l'opportunité retenue", "attendu": "dev-studio"}
+    {
+      "demande": "Construis le MVP de l'opportunité retenue",
+      "attendu": "dev-studio"
+    },
+    {
+      "demande": "Fais-moi le brief marché : taux, inflation, crypto",
+      "attendu": "finance-engine"
+    }
   ],
-  "livrable": "Top 3 avec note /30, horizon Cash ou Venture, preuve URL par critère noté au-dessus de 1, plan de validation 7 jours, aucune promesse de revenu."
+  "livrable": "Trois à cinq fiches au format chaîne d'effets validées par src/cli.js fiche : sources datées d'au moins deux éditeurs, précédent historique, trois solutions, transposition en France, test en 7 jours et score sur 30, sans promesse de revenu."
 }

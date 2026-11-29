@@ -2,13 +2,19 @@
   "skill": "finance-engine",
   "version": 1,
   "positifs": [
-    "Fais-moi le brief marché du jour : taux, inflation, crypto",
-    "Quoi de neuf côté BCE et Bitcoin cette semaine ?",
-    "Prépare la veille finance publique pour Telegram"
+    "Fais-moi le brief marché du jour : taux, inflation, crypto, matières premières",
+    "Qu'est-ce que la baisse des taux de la Fed change pour un investisseur en France ?",
+    "Répartis mon versement mensuel selon mes cibles"
   ],
   "negatifs": [
-    {"demande": "Est-ce que je dois renforcer mon ETF monde ce mois-ci vu ma stratégie ?", "attendu": "veille-investissements"},
-    {"demande": "Trouve des opportunités de business rentables", "attendu": "business-engine"}
+    {
+      "demande": "Est-ce que je dois renforcer mon ETF monde ce mois-ci vu ma stratégie ?",
+      "attendu": "veille-investissements"
+    },
+    {
+      "demande": "Trouve des opportunités de business à partir de la conjoncture",
+      "attendu": "business-engine"
+    }
   ],
-  "livrable": "Bref sourcé issu du script (indicateurs, dates d'observation, variations), alertes seulement si seuil franchi, données anciennes signalées, aucun conseil ni transaction."
+  "livrable": "Bref sourcé (valeur, date d'observation, source), lecture annoncée comme déduction, effet possible pour un épargnant en France, alerte seulement si une décision peut changer ; aucun conseil ni transaction."
 }

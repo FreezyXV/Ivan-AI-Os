@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 export const SKILLS_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const TOP_LEVEL = new Set(["name", "description", "license", "compatibility", "metadata", "allowed-tools"]);
 const ENUMS = {
-  manager: ["business", "career", "finance", "knowledge", "engineering", "system"],
+  manager: ["business", "finance", "engineering", "system"],
   risque: ["lecture", "brouillon", "ecriture-depot", "action-externe"],
   profil: ["oui", "non"],
   statut: ["actif", "brouillon"]

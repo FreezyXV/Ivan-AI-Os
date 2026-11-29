@@ -2,13 +2,19 @@
   "skill": "verification-affirmations",
   "version": 1,
   "positifs": [
-    "Vérifie tous les chiffres de ce lot d'articles avant publication",
-    "C'est sûr ce chiffre de population ? Il vient d'un blog",
-    "Prépare les sections Faits clés et Sources de cet article Anakalypto"
+    "Vérifie tous les chiffres de cette fiche opportunité avant de me l'envoyer",
+    "C'est sûr ce chiffre de chômage ? Il vient d'un blog",
+    "Prépare les sections Faits clés et Sources de ce dossier"
   ],
   "negatifs": [
-    {"demande": "Rédige un nouveau lot de 10 articles sur l'astronomie", "attendu": "encyclopedie-anakalypto"},
-    {"demande": "Fais une recherche sur le marché des ESN au Luxembourg", "attendu": "recherche-sourcee"}
+    {
+      "demande": "Trouve des opportunités à partir des faillites en Europe",
+      "attendu": "business-engine"
+    },
+    {
+      "demande": "Fais une recherche sourcée sur le marché de la seconde main en Europe",
+      "attendu": "recherche-sourcee"
+    }
   ],
   "livrable": "Registre JSON validé : chaque chiffre et date confirmé par deux domaines indépendants dont un fiable, divergences signalées, Faits clés et Sources générés à partir du seul confirmé."
 }

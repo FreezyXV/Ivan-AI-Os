@@ -123,12 +123,12 @@ test("OpenClaw packages of the real registry never point to the full local profi
   const dir = scratch(t), profile = path.join(dir, "profil.md");
   writeFileSync(profile, "## Positionnement\nsynthetic\n");
   const result = packageSkills({ out: path.join(dir, "out"), profile, openclaw: true });
-  assert.ok(result.packaged.includes("job-application-optimizer"));
+  assert.ok(result.packaged.includes("business-engine"));
   for (const name of result.packaged) {
     assert.equal(readFileSync(path.join(dir, "out", name, "SKILL.md"), "utf8").includes(".ivan-ai-os/profil.md"), false, name);
   }
   const full = packageSkills({ out: path.join(dir, "full"), profile });
-  assert.ok(readFileSync(path.join(dir, "full", "job-application-optimizer", "SKILL.md"), "utf8").includes(".ivan-ai-os/profil.md"));
+  assert.ok(readFileSync(path.join(dir, "full", "business-engine", "SKILL.md"), "utf8").includes(".ivan-ai-os/profil.md"));
   assert.ok(full.packaged.includes("veille-investissements"));
 });
 
@@ -151,7 +151,7 @@ test("runtime skill links (.claude, .agents) resolve and stay engineering/system
 test("priority skills carry trigger evaluations pointing at real skills", t => {
   const { results } = buildRegistry();
   const withEvals = results.filter(r => r.evals).map(r => r.entry.name).sort();
-  for (const required of ["business-engine", "dev-studio", "job-application-optimizer", "orchestrateur-ia", "rapport-telegram", "revue-croisee"]) {
+  for (const required of ["business-engine", "finance-engine", "dev-studio", "orchestrateur-ia", "revue-croisee"]) {
     assert.ok(withEvals.includes(required), `${required} needs evals.json`);
   }
   const root = scratch(t);

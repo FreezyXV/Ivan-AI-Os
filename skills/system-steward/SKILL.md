@@ -32,4 +32,4 @@ Corriger en PR (`dev-studio`, `revue-croisee`) ; ne jamais modifier la constitut
 sans accord des deux agents et GO d'Ivan.
 
 ## Sortie
-Résumé de 5 lignes à Ivan via `rapport-telegram` si quelque chose est « à corriger » ; sinon rien.
+Résumé de 5 lignes à Ivan via la Secrétaire (Telegram) si quelque chose est « à corriger » ; sinon rien.
