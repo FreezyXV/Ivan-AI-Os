@@ -30,7 +30,7 @@ seul commit sans PR (`agent/codex/mission-ledger`) est rattaché à l'historique
 | Passerelle Jev obligatoire, observateur, hook de contrôle, runtime Linux/OVH | Jev optionnel là où il est mesuré utile ; garde-fous par permissions natives |
 | ~18 000 lignes de code, 84 documents | Cœur v2 compact et testé, 4 documents |
 | ~70 branches, 35 PR ouvertes empilées | `main` seule, branches courtes |
-| Collecteurs codés un par un | Catalogue déclaratif de 178 sources mondiales, 6 adaptateurs |
+| Collecteurs codés un par un | Catalogue déclaratif de 177 sources mondiales, 6 adaptateurs |
 
 ## Repris dans la v2
 

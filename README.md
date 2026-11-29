@@ -5,7 +5,7 @@ France (micro-entreprise, tous secteurs), finance personnelle. Lire d'abord [IDE
 puis [docs/JARVIS-V2.md](docs/JARVIS-V2.md).
 
 ```
-Code    collecte et vérifie (178 sources mondiales, sans LLM)
+Code    collecte et vérifie (177 sources mondiales, sans LLM)
 LLM     relie les signaux, déroule la chaîne d'effets, imagine les solutions
 Ivan    décide, teste, et seul engage l'irréversible
 ```

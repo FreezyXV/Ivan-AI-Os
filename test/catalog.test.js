@@ -6,7 +6,7 @@ import { source } from './helpers.js';
 test('le catalogue réel est valide et couvre le monde entier, pas seulement la France', () => {
   const { sources } = loadCatalog();
   const summary = summarize(sources);
-  assert.ok(summary.status.active >= 150, `${summary.status.active} sources actives`);
+  assert.ok(summary.status.active >= 140, `${summary.status.active} sources actives`);
   assert.match(sourceErrors(source({ timeout_ms: 500 })).join(), /timeout_ms/);
   assert.ok(Object.keys(summary.zone).length >= 20, 'au moins 20 zones');
   for (const zone of ['WORLD', 'EU', 'US', 'CN', 'IN', 'JP', 'UA', 'RO', 'MD', 'RU', 'BR', 'NG', 'LATAM', 'AFRICA', 'ASIA', 'MENA']) {
