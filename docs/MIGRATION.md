@@ -11,8 +11,15 @@ git show pilot-v0:services/alerts-runtime/src/ledger.js
 git checkout pilot-v0 -- chemin/vers/le/fichier   # le restaurer dans l'arbre courant
 ```
 
-Les branches de travail de l'époque qui contenaient des commits absents de `pilot-v0` sont
-conservées sous des tags `archive/<branche>`.
+Si le tag n'existe pas encore sur GitHub, le créer depuis le Mac :
+
+```bash
+git tag -a pilot-v0 6664bbb -m "Pilote v1 avant Jarvis v2" && git push origin pilot-v0
+```
+
+Les anciennes branches de travail restent récupérables même après leur suppression : chaque
+commit unique est conservé par la référence de sa PR (`git fetch origin pull/<n>/head`), et le
+seul commit sans PR (`agent/codex/mission-ledger`) est rattaché à l'historique de `main`.
 
 ## Ce qui a changé
 
