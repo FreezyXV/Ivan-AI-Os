@@ -6,6 +6,7 @@
 //   fiche <fiche.json>               valide, note sur 30 et affiche la fiche en Markdown
 //   dca derive | repartir [montant] [--valeur V]
 //   radar [--out FICHIER]             relevé quotidien (collecte complète en mémoire, sans LLM)
+//   telegram <publication.json>       relaie une publication (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID)
 //   bilan [--obs DIR] [--out FICHIER]   bilan Finance (REGISTRE_URL, REGISTRE_JARVIS_TOKEN)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { codeOf } from './core/errors.js';
@@ -19,6 +20,7 @@ import { drift, readAllocation, split, toTarget } from './finance/dca.js';
 import { fetchSnapshot } from './finance/registre.js';
 import { renderBilan } from './finance/bilan.js';
 import { buildDigest } from './radar/digest.js';
+import { sendTelegram, telegramText } from './delivery/telegram.js';
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
 
@@ -75,6 +77,13 @@ const commands = {
     const digest = buildDigest(await collectAll(sources, { now }), sources, now);
     if (option('out')) writeFileSync(option('out'), digest);
     else print(digest);
+  },
+
+  async telegram() {
+    const { TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chatId } = process.env;
+    if (!token || !chatId) return print('Telegram non configuré : rien envoyé.');
+    await sendTelegram({ token, chatId, text: telegramText(JSON.parse(readFileSync(args[0], 'utf8'))) });
+    print('Publication relayée sur Telegram.');
   },
 
   async bilan() {
