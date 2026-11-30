@@ -21,7 +21,7 @@ APPRENDRE  revue du dimanche, paris comparés à la réalité, sources et module
 | Domaine | Rôle | Code |
 |---|---|---|
 | Business | Phénomènes mondiaux → opportunités transposées en France, fiche notée sur 30 | `src/opportunities/`, skill `business-engine` |
-| Finance | Veille macro et marchés pour un épargnant en France ; patrimoine dans Registre (Financial-Tracker) ; DCA | `src/finance/`, skills `finance-engine`, `veille-investissements` |
+| Finance | Veille macro et marchés pour un épargnant en France ; patrimoine lu dans Registre (jeton en lecture seule, agrégats sans texte libre) ; bilan mensuel (workflow `finance`) ; DCA | `src/finance/`, skills `finance-engine`, `veille-investissements` |
 | Engineering | Kit de test en 7 jours, MVP, évolutions de Jarvis et de Registre | skills `dev-studio`, `revue-securite-diff` |
 | System | Mémoire Obsidian, vérification des affirmations, entretien, coûts | skills `memoire-obsidian`, `system-steward`, `verification-affirmations` |
 

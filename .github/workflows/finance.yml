@@ -1,0 +1,36 @@
+name: finance
+
+# Bilan Finance mensuel : patrimoine réel (Registre) + contexte macro collecté.
+# Le résultat contient des montants personnels : il reste un artefact privé, jamais dans les journaux.
+on:
+  schedule:
+    - cron: '23 6 1 * *' # le 1er du mois
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  bilan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Contexte macro frais (sources finance uniquement)
+        run: >
+          node src/cli.js collect --out data
+          --only ecb-deposit-rate,ecb-hicp-headline,dbn-fr-unemployment,ecb-eurusd,fred-brent,kraken-btc > /dev/null
+      - name: Bilan
+        env:
+          REGISTRE_URL: ${{ vars.REGISTRE_URL || 'https://financial-tracker-back-production.up.railway.app' }}
+          REGISTRE_JARVIS_TOKEN: ${{ secrets.REGISTRE_JARVIS_TOKEN }}
+        run: node src/cli.js bilan --obs data/observations --out bilan-finance.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bilan-finance-${{ github.run_id }}
+          path: bilan-finance.md
+          retention-days: 90

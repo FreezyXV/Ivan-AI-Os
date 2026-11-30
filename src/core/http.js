@@ -30,14 +30,14 @@ function retryDelay(response) {
  * Le corps d'une réponse en erreur n'est jamais lu ni propagé.
  */
 export async function fetchText(url, options = {}) {
-  const { fetchImpl = fetch, timeoutMs = 20_000, maxBytes = 3_000_000, accept = '*/*', retries = 1, wait = sleep } = options;
+  const { fetchImpl = fetch, timeoutMs = 20_000, maxBytes = 3_000_000, accept = '*/*', retries = 1, wait = sleep, headers = {} } = options;
   if (!url.startsWith('https://')) fail('HTTP_NOT_HTTPS');
   let response;
   try {
     response = await fetchImpl(url, {
       redirect: 'follow',
       signal: AbortSignal.timeout(timeoutMs),
-      headers: { 'user-agent': USER_AGENT, accept }
+      headers: { 'user-agent': USER_AGENT, accept, ...headers }
     });
   } catch (error) {
     fail(error?.name === 'TimeoutError' ? 'HTTP_TIMEOUT' : 'HTTP_UNREACHABLE');

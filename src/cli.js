@@ -5,6 +5,7 @@
 //   collect [--out DIR] [--only a,b] collecte et ajoute les observations nouvelles
 //   fiche <fiche.json>               valide, note sur 30 et affiche la fiche en Markdown
 //   dca derive | repartir [montant] [--valeur V]
+//   bilan [--obs DIR] [--out FICHIER]   bilan Finance (REGISTRE_URL, REGISTRE_JARVIS_TOKEN)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { codeOf } from './core/errors.js';
 import { loadCatalog, summarize } from './sources/catalog.js';
@@ -14,6 +15,10 @@ import { renderReport, verifySources } from './sources/verify.js';
 import { renderFiche, validateFiche } from './opportunities/fiche.js';
 import { scoreFiche } from './opportunities/score.js';
 import { drift, readAllocation, split, toTarget } from './finance/dca.js';
+import { fetchSnapshot } from './finance/registre.js';
+import { renderBilan } from './finance/bilan.js';
+import { readdirSync } from 'node:fs';
+import path from 'node:path';
 
 const [command, ...args] = process.argv.slice(2);
 const option = name => {
@@ -60,6 +65,19 @@ const commands = {
       return;
     }
     print(renderFiche(fiche, scoreFiche(fiche)));
+  },
+
+  async bilan() {
+    const snapshot = await fetchSnapshot({ baseUrl: process.env.REGISTRE_URL, token: process.env.REGISTRE_JARVIS_TOKEN });
+    const dir = option('obs');
+    const observations = dir
+      ? readdirSync(dir).filter(f => f.endsWith('.jsonl')).flatMap(f =>
+        readFileSync(path.join(dir, f), 'utf8').split('\n').filter(Boolean).map(line => JSON.parse(line)))
+      : [];
+    const markdown = renderBilan(snapshot, observations);
+    // Données personnelles : écrites dans un fichier, jamais dans les journaux de CI.
+    if (option('out')) writeFileSync(option('out'), markdown);
+    else print(markdown);
   },
 
   dca() {

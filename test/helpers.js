@@ -1,8 +1,9 @@
 /** Faux `fetch` : associe un fragment d'URL à une réponse { status, body, contentType, finalUrl }. */
 export function fakeFetch(routes) {
   const calls = [];
-  const impl = async url => {
+  const impl = async (url, init = {}) => {
     calls.push(url);
+    impl.inits.push(init);
     const match = Object.entries(routes).find(([fragment]) => url.includes(fragment));
     if (!match) throw new TypeError('network down');
     // Une liste de réponses est servie dans l'ordre (la dernière se répète).
@@ -19,6 +20,7 @@ export function fakeFetch(routes) {
     };
   };
   impl.calls = calls;
+  impl.inits = [];
   return impl;
 }
 
