@@ -38,9 +38,11 @@ export function renderBilan(snapshot, observations = [], now = new Date()) {
     '## Patrimoine',
     `- Net : **${eur(nw.total)}** (actifs ${eur(nw.assets)}, dettes ${eur(nw.liabilities)})`,
     ...Object.entries(snapshot.allocation?.by_class ?? {}).map(([cls, v]) => `- ${cls} : ${eur(v.value)} (${v.share_pct} %)`),
-    '', '## Épargne (3 derniers mois)',
-    `- Revenus ${eur(s.income)}, dépenses ${eur(s.expense)}, épargne ${eur(s.savings)}`
-      + (s.rate_pct === null ? '' : ` — taux **${s.rate_pct} %**`),
+    // Ivan n'importe pas ses relevés : sans opérations, le taux d'épargne n'est pas suivi (et non « 0 € »).
+    ...(s.income || s.expense
+      ? ['', '## Épargne (3 derniers mois)', `- Revenus ${eur(s.income)}, dépenses ${eur(s.expense)}, épargne ${eur(s.savings)}`
+        + (s.rate_pct === null ? '' : ` — taux **${s.rate_pct} %**`)]
+      : []),
     '', '## Allocation cible',
     snapshot.target_allocation_gap
       ? Object.entries(snapshot.target_allocation_gap.by_class).map(([cls, g]) =>

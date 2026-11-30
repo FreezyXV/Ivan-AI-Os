@@ -50,3 +50,10 @@ test('le bilan croise patrimoine, plafonds et contexte macro', async () => {
   assert.match(md, /objectif-1 : 30 % atteint/);
   assert.match(md, /Non définie dans Registre/);
 });
+
+test('sans opérations dans Registre, la section épargne est omise plutôt qu’affichée à 0 €', () => {
+  const empty = { ...SNAPSHOT, goals: [], savings_rate_3m: { income: 0, expense: 0, savings: 0, rate_pct: null, months: [] } };
+  const md = renderBilan(empty, [], new Date('2026-12-01T00:00:00Z'));
+  assert.doesNotMatch(md, /Épargne/);
+  assert.match(md, /## Patrimoine/);
+});
