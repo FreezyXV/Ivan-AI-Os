@@ -5,6 +5,7 @@
 //   collect [--out DIR] [--only a,b] collecte et ajoute les observations nouvelles
 //   fiche <fiche.json>               valide, note sur 30 et affiche la fiche en Markdown
 //   dca derive | repartir [montant] [--valeur V]
+//   radar [--out FICHIER]             relevé quotidien (collecte complète en mémoire, sans LLM)
 //   bilan [--obs DIR] [--out FICHIER]   bilan Finance (REGISTRE_URL, REGISTRE_JARVIS_TOKEN)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { codeOf } from './core/errors.js';
@@ -17,6 +18,7 @@ import { scoreFiche } from './opportunities/score.js';
 import { drift, readAllocation, split, toTarget } from './finance/dca.js';
 import { fetchSnapshot } from './finance/registre.js';
 import { renderBilan } from './finance/bilan.js';
+import { buildDigest } from './radar/digest.js';
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
 
@@ -65,6 +67,14 @@ const commands = {
       return;
     }
     print(renderFiche(fiche, scoreFiche(fiche)));
+  },
+
+  async radar() {
+    const { sources } = loadCatalog();
+    const now = new Date();
+    const digest = buildDigest(await collectAll(sources, { now }), sources, now);
+    if (option('out')) writeFileSync(option('out'), digest);
+    else print(digest);
   },
 
   async bilan() {

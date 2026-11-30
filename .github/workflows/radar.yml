@@ -1,0 +1,37 @@
+name: radar
+
+# Relevé quotidien sans LLM, publié dans l'issue « Radar Jarvis ».
+# Claude en tire ensuite la synthèse du jour et, le lundi, le rapport d'opportunités.
+on:
+  schedule:
+    - cron: '41 6 * * *' # 7 h 41 à Paris en hiver
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  RADAR_ISSUE: '73'
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node src/cli.js radar --out releve.md
+      - name: Publier dans l'issue Radar Jarvis
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head -c 60000 releve.md > comment.md
+          gh issue comment "$RADAR_ISSUE" --repo "$GITHUB_REPOSITORY" --body-file comment.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: releve-${{ github.run_id }}
+          path: releve.md
+          retention-days: 30
